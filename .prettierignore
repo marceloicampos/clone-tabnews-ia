@@ -1,0 +1,4 @@
+# Skills de terceiros, gerenciadas pelo skills-lock.json
+.agents
+skills-lock.json
+package-lock.json

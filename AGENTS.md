@@ -16,3 +16,10 @@ Orientações para agentes de IA trabalharem neste repositório
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: executa o build de produção
+- `npm run lint`: verifica o código com ESLint
+- `npm run format`: formata os arquivos com Prettier
+- `npm run format:check`: verifica a formatação sem alterar arquivos
+
+## Antes de concluir uma tarefa
+
+- Rode `npm run lint` e `npm run format:check`. Se a formatação falhar, rode `npm run format`.

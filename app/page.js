@@ -34,9 +34,7 @@ export default async function Home() {
         concreto.
       </p>
       <div className="total">
-        <strong>
-          {total === null ? "—" : total.toLocaleString("pt-BR")}
-        </strong>
+        <strong>{total === null ? "—" : total.toLocaleString("pt-BR")}</strong>
         <span>conteúdos publicados no TabNews</span>
       </div>
       <a
