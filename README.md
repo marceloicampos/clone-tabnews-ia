@@ -2,7 +2,7 @@
 
 Implementação do https://tabnews.com.br para o curso https://curso.dev utilizando agentes de IA
 
-## skills do projeto
+## Skills do Projeto
 
 https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices
 
