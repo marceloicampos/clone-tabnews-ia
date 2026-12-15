@@ -27,7 +27,7 @@ export default async function Home() {
   return (
     <main className="construcao">
       <Confetti />
-      <span className="selo">🚧 Em Construção</span>
+      <span className="selo">🚧 Em Obras</span>
       <p className="frase">
         Estamos nesse momento reconstruindo o TabNews, um lugar na Internet para
         quem trabalha com Tecnologia e precisa consumir conteúdos com valor
