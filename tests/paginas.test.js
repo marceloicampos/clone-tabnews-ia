@@ -7,8 +7,12 @@ describe("GET /", () => {
     const response = await fetch(`${baseUrl}/`);
     const html = await response.text();
 
+    // Procura só no conteúdo visível da página: o <title> também tem
+    // "Em Construção" e faria o teste passar mesmo com a home quebrada.
+    const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1];
+
     expect(response.status).toBe(200);
-    expect(html).toContain("Em Construção");
+    expect(main).toContain("Em Construção");
   });
 });
 
