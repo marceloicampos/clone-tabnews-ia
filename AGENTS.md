@@ -20,6 +20,14 @@ Orientações para agentes de IA trabalharem neste repositório
 - `npm run format`: formata os arquivos com Prettier
 - `npm run format:check`: verifica a formatação sem alterar arquivos
 - `npm test`: faz o build, sobe o servidor de produção, roda os testes com Vitest e desliga o servidor
+- `npm run services:up`: sobe o Postgres local (Docker, credenciais em `.env.development`)
+- `npm run services:stop`: para o container do Postgres
+- `npm run services:down`: remove o container do Postgres
+
+## Testes
+
+- Toda rota (página ou API) precisa de um teste E2E em `tests/`, que faz requisições HTTP ao servidor de verdade (subido pelo `tests/global-setup.js`), que por sua vez acessa o banco de verdade (Postgres no Docker). Não use mocks do servidor nem do banco.
+- Testes de rotas da API ficam em `tests/` espelhando o caminho da rota, por exemplo `tests/api/v1/status/get.test.js` para `GET /api/v1/status`.
 
 ## Antes de concluir uma tarefa
 
