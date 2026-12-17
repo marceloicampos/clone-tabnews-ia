@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 
 const PORT = process.env.TEST_PORT || "3100";
 const BASE_URL = `http://localhost:${PORT}`;
@@ -23,6 +23,17 @@ async function waitForServer(server) {
 }
 
 export default async function setup({ provide }) {
+  // O "next start" roda em modo produção e não lê o .env.development
+  // sozinho; carregando aqui, o servidor herda as variáveis.
+  process.loadEnvFile(".env.development");
+
+  // Sobe o Postgres de verdade e espera o healthcheck ficar saudável.
+  execFileSync(
+    "docker",
+    ["compose", "-f", "infra/compose.yaml", "up", "-d", "--wait"],
+    { stdio: "inherit" },
+  );
+
   // Roda o "next start" direto, sem o npm no meio, para que matar este
   // processo desligue o servidor de verdade.
   const server = spawn(
