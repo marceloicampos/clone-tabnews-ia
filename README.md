@@ -26,14 +26,16 @@ https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices
 
 ### 1. Instalar o Node.js
 
-O Next.js 16 exige Node 20.9 ou mais novo. O projeto usa Node 24, que pode ser instalado com o `nvm`:
+O Next.js 16 exige Node 20.9 ou mais novo. O projeto usa Node 26, que pode ser instalado com o `nvm`:
 
 ```bash
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
 # feche e abra o terminal
-nvm install 24
-nvm use 24
+nvm install 26
+nvm alias default 26
 ```
+
+O `nvm alias default` faz os novos terminais abrirem no Node 26. A versão também está no `.nvmrc`: dentro da pasta do projeto, `nvm use` (sem número) seleciona a versão certa. O CI lê a versão do campo `engines` do `package.json`. Ao trocar de versão, atualize os dois arquivos.
 
 ### 2. Configurar o Git
 
